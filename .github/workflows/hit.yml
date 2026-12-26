@@ -7,19 +7,24 @@ on:
         required: true
         type: string
       count:
-        description: "Number of proxy hits"
+        description: "Number of proxy hits per shard"
         required: false
-        default: "25"
+        default: "20"
         type: string
       wait:
         description: "Watch time per hit (ms)"
         required: false
-        default: "12000"
+        default: "10000"
         type: string
 jobs:
   hit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
