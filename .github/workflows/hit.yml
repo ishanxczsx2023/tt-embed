@@ -1,0 +1,34 @@
+name: hit
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "TikTok video id"
+        required: true
+        type: string
+      count:
+        description: "Number of proxy hits"
+        required: false
+        default: "25"
+        type: string
+      wait:
+        description: "Watch time per hit (ms)"
+        required: false
+        default: "12000"
+        type: string
+jobs:
+  hit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+      - run: npm install
+      - run: npx playwright install chromium --with-deps
+      - run: node hit.mjs "${{ inputs.id }}" "${{ inputs.count }}" "${{ inputs.wait }}"
