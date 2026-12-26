@@ -1,0 +1,11 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe IP and likes.bot
+        run: |
+          echo "IPINFO: $(curl -s --max-time 15 https://ipinfo.io/json | tr -d '\n')"
+          echo "LIKESBOT_VIEWS: $(curl -s --max-time 25 -X POST -H 'Content-Type: application/json' -H 'Origin: https://likes.bot' -H 'Referer: https://likes.bot/free/tiktok-views' -H 'X-LB-UI: en' -d '{"service":"tiktok-views","link":"https://www.tiktok.com/@tiktok/video/7106594312292453675"}' https://likes.bot/api/start)"
+          echo "LIKESBOT_LIKES: $(curl -s --max-time 25 -X POST -H 'Content-Type: application/json' -H 'Origin: https://likes.bot' -H 'Referer: https://likes.bot/free' -H 'X-LB-UI: en' -d '{"service":"tiktok-likes","link":"https://www.tiktok.com/@tiktok/video/7106594312292453675"}' https://likes.bot/api/start)"
